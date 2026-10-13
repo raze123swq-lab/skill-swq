@@ -1,0 +1,17 @@
+# Local backups and machine-specific state
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+staging-*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+skills/capsule-cinema/runtime/bin/
+**/.venv/
+**/__pycache__/
+**/node_modules/
+**/.git/
+skills/capsule-cinema/runtime/bin/ffmpeg-n7.1.5-12-g1fdbca85aa-win64-lgpl-7.1/doc/
