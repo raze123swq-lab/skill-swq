@@ -1,0 +1,43 @@
+# 更新日志
+
+本项目使用语义化版本（MAJOR.MINOR.PATCH）：
+
+- MAJOR：破坏性变更，例如安装目录或同步流程不兼容的改动
+- MINOR：新增技能、新增安装/同步能力，向下兼容
+- PATCH：文档修正、脚本小修，不改变技能内容和用法
+
+版本号同时打 Git tag（`v0.2.0` 这样），便于另一台电脑回退到某个版本。
+
+## [0.2.0] - 2026-10-18
+
+### 新增
+
+- `sync-skills-swq.sh`：面向 WorkBuddy 的 bash 同步脚本，把 `skills/` 下的技能安装到
+  `~/.workbuddy/skills/`。支持 `--no-pull`（跳过 git pull）、`-u`（更新前把旧版备份到
+  `~/skill-backups/<时间戳>/`）、`--with-subskills`（子技能另装成顶层，便于直接触发）。
+  复制时会剔除 `.env` 与 `__pycache__`，不会搬运密钥和生成产物。
+- `skills/developing-solidworks/`：SolidWorks C# / COM interop 开发技能，17 KB。
+  之前只存在于其中一台电脑的 `~/.codex/skills/`，未纳入仓库，另一台电脑同步不到。
+
+### 变更
+
+- README 增加「同步到 WorkBuddy」章节，说明三套安装目录（`~/.codex/skills`、
+  `~/.agents/skills`、`~/.workbuddy/skills`）的分工与更新命令。
+- 明确仓库只放技能本体：密钥、Python 依赖、FFmpeg、CAD 软件仍按每台电脑分别配置。
+
+### 说明
+
+- 本次没有改动任何已有技能的内容，`capsule-cinema`、`solidworks-automation`
+  （含 5 个子技能）、`solidworks-cad` 与 0.1.0 完全一致。
+- WorkBuddy 只扫描技能根目录下的顶层目录，`solidworks-automation/subskills/` 里的子技能
+  不会被自动发现。默认由父技能路由；如需独立触发，用 `--with-subskills` 装成顶层。
+
+## [0.1.0] - 2026-10-14
+
+### 新增
+
+- 初始共享技能集：`capsule-cinema`、`solidworks-automation`（含 5 个子技能）、`solidworks-cad`。
+- `Install-Skills.ps1`：Windows 安装脚本。`capsule-cinema` 装到 `~/.codex/skills`，
+  `solidworks-*` 装到 `~/.agents/skills`；默认跳过同名已有技能，`-UpdateExisting`
+  先备份再覆盖。
+- README：两台 Windows 电脑之间的 clone / pull / push 手动同步流程。

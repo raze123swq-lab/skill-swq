@@ -1,0 +1,5 @@
+interface:
+  display_name: "Developing SolidWorks"
+  short_description: "Write & debug SolidWorks C# API code"
+  brand_color: "#C8102E"
+  default_prompt: "Use $developing-solidworks to write, modify, or debug C# code that drives SolidWorks via the SolidWorks.Interop SDK."
