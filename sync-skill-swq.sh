@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# 把 skills-swq 仓库里的技能同步到 WorkBuddy 的用户技能目录。
+# 把 skill-swq 仓库里的技能同步到 WorkBuddy 的用户技能目录。
 #
-#   ./sync-skills-swq.sh              首次安装（已存在同名技能则跳过）
-#   ./sync-skills-swq.sh -u           更新：先把旧版备份到 ~/skill-backups/<时间戳>/ 再覆盖
-#   ./sync-skills-swq.sh --no-pull    跳过 git pull，用本地已有的克隆
+#   ./sync-skill-swq.sh              首次安装（已存在同名技能则跳过）
+#   ./sync-skill-swq.sh -u           更新：先把旧版备份到 ~/skill-backups/<时间戳>/ 再覆盖
+#   ./sync-skill-swq.sh --no-pull    跳过 git pull，用本地已有的克隆
 #
 # 默认目标：~/.workbuddy/skills
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$SCRIPT_DIR/skills-swq"
+REPO_DIR="$SCRIPT_DIR/skill-swq"
 TARGET="${TARGET:-$HOME/.workbuddy/skills}"
 UPDATE=0
 DO_PULL=1

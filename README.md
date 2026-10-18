@@ -1,11 +1,32 @@
-# skills-swq：两台 Windows 共用自定义 Skills
+# skill-swq：两台 Windows 共用自定义 Skills
 
-私有仓库：https://github.com/raze123swq-lab/skills-swq
+私有仓库：https://github.com/raze123swq-lab/skill-swq
+（原仓库名 skills-swq 已改名，旧地址自动跳转到新地址）
 
-当前版本：**0.2.0**（2026-10-18），更新记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**0.3.0**（2026-10-18），更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 包含 capsule-cinema、solidworks-automation（含子技能）、solidworks-cad、developing-solidworks。
 不包含系统技能、插件缓存、密钥、Python 虚拟环境、FFmpeg 安装文件。
+
+## 仓库内容
+
+| 技能 | 体积 | 文件数 | 用途 |
+| --- | --- | --- | --- |
+| capsule-cinema | 22M | 400 | 本地 AI 短视频工厂：分镜、场景生成、配音、字幕、BGM、组装、QA |
+| solidworks-automation | 12M | 430 | SolidWorks 自动化主技能：零件、孔槽、装配、工程图、导出、交付复核 |
+| developing-solidworks | 17K | 3 | SolidWorks C# / COM interop 开发（写、改、调试 SolidWorks SDK 代码） |
+| solidworks-cad | 40K | 3 | 泵叶轮等机械零件的参数化设计 |
+
+`solidworks-automation/subskills/` 下还有 5 个子技能（各含 SKILL.md、scripts、references）：
+
+- `autocad-automation`：AutoCAD 二维绘图、DWG/DXF/PDF 导出、批量改图
+- `solidworks-engineering-drawing`：GB/T 第一角零件图/装配图、尺寸链、孔表、BOM
+- `solidworks-fillet-chamfer-cnc`：多圆角/倒角、CNC 友好口袋、有界降级
+- `solidworks-threaded-holes`：M3-M12 公制内螺纹孔、攻丝底孔、孔口倒角
+- `solidworks-vibecad`：自然语言需求转结构化参数化设计计划
+
+仓库根目录另有三个脚本/文档：`Install-Skills.ps1`（PowerShell 安装）、
+`sync-skill-swq.sh`（WorkBuddy 同步）、`CHANGELOG.md`（版本记录）。
 
 三套安装目录的分工：
 
@@ -13,15 +34,15 @@
 | --- | --- | --- |
 | `~/.codex/skills` | Codex 使用 capsule-cinema、developing-solidworks | `Install-Skills.ps1` |
 | `~/.agents/skills` | OpenClaw/Agent 使用 solidworks-* | `Install-Skills.ps1` |
-| `~/.workbuddy/skills` | WorkBuddy 使用全部技能 | `sync-skills-swq.sh` |
+| `~/.workbuddy/skills` | WorkBuddy 使用全部技能 | `sync-skill-swq.sh` |
 
 ## 另一台电脑首次安装
 
 在 PowerShell 中运行（需要已安装 Git，并有该私有仓库访问权限）：
 
 ```powershell
-git clone https://github.com/raze123swq-lab/skills-swq.git "$env:USERPROFILE\Documents\skills-swq"
-Set-Location "$env:USERPROFILE\Documents\skills-swq"
+git clone https://github.com/raze123swq-lab/skill-swq.git "$env:USERPROFILE\Documents\skill-swq"
+Set-Location "$env:USERPROFILE\Documents\skill-swq"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skills.ps1
 ```
 
@@ -34,9 +55,9 @@ capsule-cinema 安装到 ~/.codex/skills；solidworks-* 安装到 ~/.agents/skil
 WorkBuddy 的技能目录是 `~/.workbuddy/skills`，用 bash 脚本安装（Git Bash 或同类环境）：
 
 ```bash
-git clone https://github.com/raze123swq-lab/skills-swq.git "$HOME/Documents/skills-swq"
-cd "$HOME/Documents/skills-swq"
-./sync-skills-swq.sh --no-pull --with-subskills
+git clone https://github.com/raze123swq-lab/skill-swq.git "$HOME/Documents/skill-swq"
+cd "$HOME/Documents/skill-swq"
+./sync-skill-swq.sh --no-pull --with-subskills
 ```
 
 常用参数：
@@ -58,7 +79,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skills.ps1 -Update
 WorkBuddy 侧：
 
 ```bash
-./sync-skills-swq.sh -u --with-subskills
+./sync-skill-swq.sh -u --with-subskills
 ```
 
 -UpdateExisting 会先将同名旧技能移到 ~/skill-backups/<唯一编号>/，再复制新版本。
@@ -72,7 +93,7 @@ WorkBuddy 侧：
 ```powershell
 git pull --ff-only
 git diff
-git add skills Install-Skills.ps1 sync-skills-swq.sh CHANGELOG.md README.md
+git add skills Install-Skills.ps1 sync-skill-swq.sh CHANGELOG.md README.md
 git commit -m "Update shared skills"
 git push
 ```
@@ -81,8 +102,8 @@ git push
 提交后打 tag：
 
 ```bash
-git tag -a v0.2.0 -m "0.2.0: WorkBuddy 同步脚本 + developing-solidworks"
-git push origin v0.2.0
+git tag -a v0.3.0 -m "0.3.0: 仓库改名为 skill-swq，脚本与文档同步更新"
+git push origin v0.3.0
 ```
 
 遇到冲突或远端更新导致拒绝推送时先合并，勿使用强制推送。

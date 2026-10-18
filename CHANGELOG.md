@@ -8,11 +8,27 @@
 
 版本号同时打 Git tag（`v0.2.0` 这样），便于另一台电脑回退到某个版本。
 
+## [0.3.0] - 2026-10-18
+
+### 变更
+
+- 仓库改名：`raze123swq-lab/skills-swq` → `raze123swq-lab/skill-swq`（GitHub 侧重命名，
+  旧地址自动跳转）。本地 clone 目录名、`origin` remote URL、README 中的 clone 命令同步更新。
+- 同步脚本改名：`sync-skills-swq.sh` → `sync-skill-swq.sh`（含执行位，`100755`），
+  脚本内注释与 README 引用同步更新。
+- README 新增「仓库内容」章节：4 个技能与 5 个子技能的体积、文件数、用途一览，
+  便于另一台电脑在 clone 前判断要不要拉全量。
+
+### 未改动
+
+- 4 个技能与 5 个子技能的内容均未改动，本次只涉及仓库名、脚本名与文档。
+- `Install-Skills.ps1` 未改动，仍安装到 `~/.codex/skills` 与 `~/.agents/skills`。
+
 ## [0.2.0] - 2026-10-18
 
 ### 新增
 
-- `sync-skills-swq.sh`：面向 WorkBuddy 的 bash 同步脚本，把 `skills/` 下的技能安装到
+- `sync-skill-swq.sh`：面向 WorkBuddy 的 bash 同步脚本，把 `skills/` 下的技能安装到
   `~/.workbuddy/skills/`。支持 `--no-pull`（跳过 git pull）、`-u`（更新前把旧版备份到
   `~/skill-backups/<时间戳>/`）、`--with-subskills`（子技能另装成顶层，便于直接触发）。
   复制时会剔除 `.env` 与 `__pycache__`，不会搬运密钥和生成产物。
