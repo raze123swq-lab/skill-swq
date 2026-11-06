@@ -8,6 +8,18 @@
 
 版本号同时打 Git tag（`v0.2.0` 这样），便于另一台电脑回退到某个版本。
 
+## [0.4.0] - 2026-11-06
+
+### 新增
+
+- 收录 Garden Skills 的 6 个技能：`motion-showreel`、`web-video-presentation`、`web-design-engineer`、`gpt-image-2`、`beautiful-article`、`kb-retriever`。
+- 收录 `abaqus-job-recovery`。
+- 新增 `Sync-NewSkills.ps1`，用于发现本机新增技能、复制到仓库并提交；可选 `-Push` 推送。本机配置每周五 21:00 运行的计划任务。
+
+### 说明
+
+- 自动同步依赖运行时 GitHub 网络和有效 Git 凭据；本机计划任务尚未完成一次成功运行的验证。
+
 ## [0.3.0] - 2026-10-18
 
 ### 变更
