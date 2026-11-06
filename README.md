@@ -3,9 +3,9 @@
 私有仓库：https://github.com/raze123swq-lab/skill-swq
 （原仓库名 skills-swq 已改名，旧地址自动跳转到新地址）
 
-当前版本：**0.3.0**（2026-10-18），更新记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**0.4.0**（2026-11-06），更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-包含 capsule-cinema、solidworks-automation（含子技能）、solidworks-cad、developing-solidworks。
+包含原有 CAD/视频技能，以及 6 个 Garden Skills 和 abaqus-job-recovery。
 不包含系统技能、插件缓存、密钥、Python 虚拟环境、FFmpeg 安装文件。
 
 ## 仓库内容
@@ -13,6 +13,13 @@
 | 技能 | 体积 | 文件数 | 用途 |
 | --- | --- | --- | --- |
 | capsule-cinema | 22M | 400 | 本地 AI 短视频工厂：分镜、场景生成、配音、字幕、BGM、组装、QA |
+| motion-showreel | — | — | 代码生成动态图形视频 |
+| web-video-presentation | — | — | 点击驱动的网页演示 |
+| web-design-engineer | — | — | 网页与前端视觉设计 |
+| gpt-image-2 | — | — | 图像生成和编辑工作流 |
+| beautiful-article | — | — | 把素材制作成网页文章 |
+| kb-retriever | — | — | 本地知识库检索 |
+| abaqus-job-recovery | — | — | Abaqus 作业恢复与防重复提交 |
 | solidworks-automation | 12M | 430 | SolidWorks 自动化主技能：零件、孔槽、装配、工程图、导出、交付复核 |
 | developing-solidworks | 17K | 3 | SolidWorks C# / COM interop 开发（写、改、调试 SolidWorks SDK 代码） |
 | solidworks-cad | 40K | 3 | 泵叶轮等机械零件的参数化设计 |
@@ -107,7 +114,7 @@ git push origin v0.3.0
 ```
 
 遇到冲突或远端更新导致拒绝推送时先合并，勿使用强制推送。
-这套流程需要手动 pull/push，不是后台自动同步。
+新增技能也可使用 `Sync-NewSkills.ps1` 从本机 `~/.codex/skills` 和 `~/.agents/skills` 复制到仓库并提交；加上 `-Push` 会尝试推送。本机已配置每周五 21:00 的计划任务，运行时需要 GitHub 网络和有效的 Git 凭据。
 
 ## 本机依赖
 
