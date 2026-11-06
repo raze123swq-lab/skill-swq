@@ -16,19 +16,25 @@ if ($Push) {
 }
 
 $added = [System.Collections.Generic.List[string]]::new()
+$tracked = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+git -C $RepoRoot ls-tree -d --name-only HEAD:skills | ForEach-Object { [void]$tracked.Add($_) }
+if ($LASTEXITCODE -ne 0) { throw 'Could not read tracked skills.' }
 foreach ($root in $SourceRoots) {
     if (-not (Test-Path -LiteralPath $root)) { continue }
     foreach ($skill in Get-ChildItem -LiteralPath $root -Directory) {
         if ($skill.Name.StartsWith('.')) { continue }
         if ($skill.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
         if (-not (Test-Path -LiteralPath (Join-Path $skill.FullName 'SKILL.md'))) { continue }
+        if ($tracked.Contains($skill.Name)) { continue }
         $target = Join-Path $destination $skill.Name
-        if (Test-Path -LiteralPath $target) { continue }
-        Copy-Item -LiteralPath $skill.FullName -Destination $target -Recurse
+        if (-not (Test-Path -LiteralPath $target)) {
+            Copy-Item -LiteralPath $skill.FullName -Destination $target -Recurse
+        }
         Get-ChildItem -LiteralPath $target -Recurse -Force | Where-Object {
             $_.Name -eq '.env' -or $_.Name -eq '__pycache__' -or $_.Name -eq '.git'
         } | Sort-Object FullName -Descending | Remove-Item -Recurse -Force
         $added.Add($skill.Name)
+        [void]$tracked.Add($skill.Name)
     }
 }
 
@@ -42,3 +48,4 @@ if ($Push) {
     if ($LASTEXITCODE -ne 0) { throw 'Git push failed; local commit remains available.' }
 }
 Write-Host ('Added: ' + ($added -join ', '))
+
