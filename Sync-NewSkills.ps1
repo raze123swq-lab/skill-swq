@@ -33,7 +33,7 @@ foreach ($root in $SourceRoots) {
 }
 
 if ($added.Count -eq 0) { Write-Host 'No new skills.'; exit 0 }
-foreach ($name in $added) { git -C $RepoRoot add -- "skills/$name" }
+foreach ($name in $added) { git -C $RepoRoot add --sparse -- "skills/$name" }
 if ($LASTEXITCODE -ne 0) { throw 'Git add failed.' }
 git -C $RepoRoot commit -m ('Add skills: ' + ($added -join ', '))
 if ($LASTEXITCODE -ne 0) { throw 'Git commit failed.' }
