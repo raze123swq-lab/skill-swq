@@ -18,7 +18,7 @@ $skipped = [System.Collections.Generic.List[string]]::new()
 $updated = [System.Collections.Generic.List[string]]::new()
 
 foreach ($source in Get-ChildItem -LiteralPath $skillsSource -Directory) {
-    $targetRoot = if ($source.Name -like 'solidworks-*') { $AgentsSkillsRoot } else { $CodexSkillsRoot }
+    $targetRoot = if ($source.Name -like 'solidworks-*' -or $source.Name -eq 'engineering-rnd-orchestrator') { $AgentsSkillsRoot } else { $CodexSkillsRoot }
     New-Item -ItemType Directory -Force -Path $targetRoot | Out-Null
     $target = Join-Path $targetRoot $source.Name
     if (Test-Path -LiteralPath $target) {

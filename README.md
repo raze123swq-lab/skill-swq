@@ -3,9 +3,9 @@
 私有仓库：https://github.com/raze123swq-lab/skill-swq
 （原仓库名 skills-swq 已改名，旧地址自动跳转到新地址）
 
-当前版本：**0.4.0**（2026-11-06），更新记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**0.5.0**（2026-12-06），更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-包含原有 CAD/视频技能，以及 6 个 Garden Skills 和 abaqus-job-recovery。
+收录 12 个顶层技能，涵盖 CAD、仿真、工程研发、视频和内容制作。
 不包含系统技能、插件缓存、密钥、Python 虚拟环境、FFmpeg 安装文件。
 
 ## 仓库内容
@@ -19,6 +19,7 @@
 | gpt-image-2 | — | — | 图像生成和编辑工作流 |
 | beautiful-article | — | — | 把素材制作成网页文章 |
 | kb-retriever | — | — | 本地知识库检索 |
+| engineering-rnd-orchestrator | — | — | 跨专业研发编排、验证和审核 |
 | abaqus-job-recovery | — | — | Abaqus 作业恢复与防重复提交 |
 | solidworks-automation | 12M | 430 | SolidWorks 自动化主技能：零件、孔槽、装配、工程图、导出、交付复核 |
 | developing-solidworks | 17K | 3 | SolidWorks C# / COM interop 开发（写、改、调试 SolidWorks SDK 代码） |
@@ -39,8 +40,8 @@
 
 | 目录 | 用途 | 安装方式 |
 | --- | --- | --- |
-| `~/.codex/skills` | Codex 使用 capsule-cinema、developing-solidworks | `Install-Skills.ps1` |
-| `~/.agents/skills` | OpenClaw/Agent 使用 solidworks-* | `Install-Skills.ps1` |
+| `~/.codex/skills` | Codex 使用表中除 solidworks-* 和 engineering-rnd-orchestrator 以外的技能 | `Install-Skills.ps1` |
+| `~/.agents/skills` | 存放 solidworks-* 与 engineering-rnd-orchestrator | `Install-Skills.ps1` |
 | `~/.workbuddy/skills` | WorkBuddy 使用全部技能 | `sync-skill-swq.sh` |
 
 ## 另一台电脑首次安装
@@ -54,7 +55,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skills.ps1
 ```
 
 默认保留已有同名技能并报告跳过，不动其他技能。
-capsule-cinema 安装到 ~/.codex/skills；solidworks-* 安装到 ~/.agents/skills。
+安装位置见上表。已有克隆只补装缺少的技能时，先执行 git pull --ff-only，再运行安装脚本。
 安装后重新打开 Codex 聊天；若未出现技能，重启 Codex Desktop。
 
 ## 同步到 WorkBuddy

@@ -8,6 +8,11 @@
 
 版本号同时打 Git tag（`v0.2.0` 这样），便于另一台电脑回退到某个版本。
 
+## [0.5.0] - 2026-12-06
+
+- 新增 engineering-rnd-orchestrator，并在 Windows 上安装到 ~/.agents/skills。
+- 同步 solidworks-automation 技能说明，更新安装文档。
+
 ## [0.4.0] - 2026-11-06
 
 ### 新增
